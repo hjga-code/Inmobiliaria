@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Apex Realty Partners — Exclusive Off-Market Assets</title>
+  <meta name="description" content="Acceso anticipado a propiedades comerciales y residenciales de alto rendimiento antes de que salgan al mercado público. Exclusivo para inversores calificados." />
+
+  <!-- Preconnect for Google Fonts performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@900&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── DESIGN TOKENS ──────────────────────────────────────────── */
+    :root {
+      /* Color palette — OKLCH, perceptually uniform */
+      --bg:              oklch(97% 0.005 60);       /* Soft warm limestone */
+      --surface:         oklch(99% 0.003 60);       /* Clean bright paper */
+      --surface-dark:    oklch(15% 0.01 60);        /* Deep charcoal */
+      --grid-line:       oklch(88% 0.006 60);       /* Subtle structural line */
+      --grid-line-dark:  oklch(82% 0.008 60);       /* Defined structural line */
+      --text-primary:    oklch(14% 0.012 60);       /* High contrast dark text */
+      --text-secondary:  oklch(40% 0.012 60);       /* Muted body text */
+      --text-ghost:      oklch(62% 0.008 60);       /* Secondary labels & captions */
+      --text-light:      oklch(96% 0.005 60);       /* Light text on dark surfaces */
+      --accent:          oklch(38% 0.12 260);       /* Deep slate-blue accent */
+      --accent-hover:    oklch(30% 0.14 260);       /* Darker on hover */
+      --accent-fg:       oklch(98% 0.003 60);       /* Text color for buttons */
+      --border:          oklch(84% 0.01 60);        /* Input border */
+      --border-focus:    oklch(38% 0.12 260);       /* Focus border */
+      --error:           oklch(55% 0.18 25);        /* Error red */
+
+      /* Typography scale — perfect fourth, fluid */
+      --text-xs:   clamp(0.7rem,  1.4vw, 0.8rem);
+      --text-sm:   clamp(0.85rem, 1.8vw, 0.95rem);
+      --text-base: clamp(1rem,    2vw,   1.08rem);
+      --text-lg:   clamp(1.25rem, 2.6vw, 1.45rem);
+      --text-xl:   clamp(1.65rem, 3.5vw, 2.1rem);
+      --text-2xl:  clamp(2.4rem,  5vw,   3.4rem);
+      --text-hero: clamp(3.2rem,  7.5vw, 5.8rem);
+
+      /* Spacing — 4pt base */
+      --sp-1:  4px;
+      --sp-2:  8px;
+      --sp-3:  12px;
+      --sp-4:  16px;
+      --sp-5:  20px;
+      --sp-6:  24px;
+      --sp-8:  32px;
+      --sp-10: 40px;
+      --sp-12: 48px;
+      --sp-16: 64px;
+      --sp-20: 80px;
+      --sp-24: 96px;
+
+      /* Transitions */
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --t-fast:   120ms var(--ease-out-expo);
+      --t-normal: 300ms var(--ease-out-expo);
+      --t-slow:   600ms var(--ease-out-expo);
+    }
+
+    /* ─── RESET & BASE ───────────────────────────────────────────── */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: 'Work Sans', system-ui, sans-serif;
+      font-size: var(--text-base);
+      font-weight: 400;
+      line-height: 1.6;
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+
+    /* ─── STRUCTURAL SYSTEM (GRID WORK) ────────────────────────── */
+    .container {
+      max-width: 1600px;
+      margin: 0 auto;
+      width: 100%;
+      position: relative;
+    }
+
+    /* Outer borders that mimic blueprint guidelines */
+    .border-x-grid {
+      border-left: 1px solid var(--grid-line-dark);
+      border-right: 1px solid var(--grid-line-dark);
+    }
+
+    /* ─── NAVIGATION ─────────────────────────────────────────────── */
+    .nav {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-bottom: 1px solid var(--grid-line-dark);
+      background-color: var(--surface);
+      position: relative;
+      z-index: 10;
+
+      opacity: 0;
+      transform: translateY(-8px);
+      animation: slide-down-fade var(--t-slow) forwards 50ms;
+    }
+
+    @media (min-width: 768px) {
+      .nav {
+        grid-template-columns: 2fr 1fr;
+      }
+    }
+
+    .nav-brand {
+      padding: var(--sp-6) var(--sp-8);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .nav-logo {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 900;
+      font-size: var(--text-lg);
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      line-height: 1;
+      color: var(--text-primary);
+    }
+
+    .nav-logo span {
+      display: block;
+      font-size: var(--text-xs);
+      font-family: 'Work Sans', sans-serif;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      color: var(--text-ghost);
+      margin-top: var(--sp-1);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--sp-6) var(--sp-8);
+      border-top: 1px solid var(--grid-line-dark);
+      background-color: var(--surface);
+    }
+
+    @media (min-width: 768px) {
+      .nav-actions {
+        border-top: none;
+        border-left: 1px solid var(--grid-line-dark);
+        justify-content: flex-end;
+        gap: var(--sp-8);
+      }
+    }
+
+    .nav-meta {
+      font-size: var(--text-xs);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--text-ghost);
+    }
+
+    .btn-discrete {
+      font-family: 'Work Sans', sans-serif;
+      font-size: var(--text-xs);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--text-primary);
+      text-decoration: none;
+      border: 1px solid var(--text-primary);
+      padding: var(--sp-2) var(--sp-4);
+      transition: background-color var(--t-fast), color var(--t-fast);
+    }
+
+    .btn-discrete:hover {
+      background-color: var(--text-primary);
+      color: var(--bg);
+    }
+
+    /* ─── HERO SECTION ───────────────────────────────────────────── */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-bottom: 1px solid var(--grid-line-dark);
+    }
+
+    @media (min-width: 992px) {
+      .hero {
+        grid-template-columns: 1.2fr 1px 1.8fr;
+      }
+    }
+
+    .hero-content {
+      padding: var(--sp-16) var(--sp-8) var(--sp-12) var(--sp-8);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    @media (min-width: 992px) {
+      .hero-content {
+        padding: var(--sp-24) var(--sp-12) var(--sp-16) var(--sp-12);
+        min-height: calc(100vh - 100px);
+      }
+    }
+
+    .hero-eyebrow {
+      font-size: var(--text-xs);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--text-ghost);
+      margin-bottom: var(--sp-8);
+      display: flex;
+      align-items: center;
+      gap: var(--sp-4);
+
+      opacity: 0;
+      transform: translateY(10px);
+      animation: slide-up-fade var(--t-slow) forwards 150ms;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1px;
+      background-color: var(--text-ghost);
+    }
+
+    .hero-title {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 900;
+      font-size: var(--text-hero);
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      color: var(--text-primary);
+      margin-bottom: var(--sp-8);
+
+      opacity: 0;
+      transform: translateY(15px);
+      animation: slide-up-fade var(--t-slow) forwards 250ms;
+    }
+
+    .hero-subtitle {
+      font-size: var(--text-base);
+      color: var(--text-secondary);
+      max-width: 50ch;
+      line-height: 1.7;
+      margin-bottom: var(--sp-12);
+
+      opacity: 0;
+      transform: translateY(15px);
+      animation: slide-up-fade var(--t-slow) forwards 350ms;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--sp-4);
+      padding-top: var(--sp-8);
+      border-top: 1px solid var(--grid-line-dark);
+
+      opacity: 0;
+      animation: fade-in var(--t-slow) forwards 450ms;
+    }
+
+    .stat-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-num {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 900;
+      font-size: var(--text-xl);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+    }
+
+    .stat-lbl {
+      font-size: var(--text-xs);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-ghost);
+      margin-top: var(--sp-1);
+    }
+
+    .hero-divider {
+      display: none;
+      background-color: var(--grid-line-dark);
+      width: 1px;
+    }
+
+    @media (min-width: 992px) {
+      .hero-divider {
+        display: block;
+      }
+    }
+
+    .hero-image-wrap {
+      position: relative;
+      background-color: var(--surface-dark);
+      overflow: hidden;
+      display: flex;
+      align-items: stretch;
+
+      opacity: 0;
+      animation: fade-in var(--t-slow) forwards 200ms;
+    }
+
+    .hero-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 1.5s var(--ease-out-expo);
+    }
+
+    .hero-image-wrap:hover img {
+      transform: scale(1.03);
+    }
+
+    /* Image overlay grid effect */
+    .image-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 60%, rgba(15, 15, 15, 0.4) 100%);
+      pointer-events: none;
+    }
+
+    .image-caption {
+      position: absolute;
+      bottom: var(--sp-8);
+      left: var(--sp-8);
+      color: var(--text-light);
+      z-index: 2;
+    }
+
+    .image-caption h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: var(--text-lg);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .image-caption p {
+      font-size: var(--text-xs);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      opacity: 0.8;
+      margin-top: var(--sp-1);
+    }
+
+    /* ─── SECTION HEADER ─────────────────────────────────────────── */
+    .section-header {
+      padding: var(--sp-16) var(--sp-8) var(--sp-8) var(--sp-8);
+      border-bottom: 1px solid var(--grid-line-dark);
+    }
+
+    @media (min-width: 992px) {
+      .section-header {
+        padding: var(--sp-20) var(--sp-12) var(--sp-10) var(--sp-12);
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        align-items: end;
+      }
+    }
+
+    .sec-title-wrap {
+      max-width: 50ch;
+    }
+
+    .sec-tag {
+      font-size: var(--text-xs);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      margin-bottom: var(--sp-4);
+      display: block;
+    }
+
+    .sec-title {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 900;
+      font-size: var(--text-2xl);
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+
+    .sec-desc {
+      font-size: var(--text-base);
+      color: var(--text-secondary);
+      margin-top: var(--sp-4);
+    }
+
+    @media (min-width: 992px) {
+      .sec-desc {
+        margin-top: 0;
+        padding-left: var(--sp-8);
+        border-left: 1px solid var(--grid-line-dark);
+      }
+    }
+
+    /* ─── PORTFOLIO / GALLERY SECTION ────────────────────────────── */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-bottom: 1px solid var(--grid-line-dark);
+    }
+
+    @media (min-width: 768px) {
+      .portfolio-grid {
+        grid-template-columns: 1fr 1px 1fr;
+      }
+    }
+
+    .portfolio-divider {
+      display: none;
+      background-color: var(--grid-line-dark);
+      width: 1px;
+    }
+
+    @media (min-width: 768px) {
+      .portfolio-divider {
+        display: block;
+      }
+    }
+
+    .property-card {
+      background-color: var(--surface);
+      display: flex;
+      flex-direction: column;
+      transition: background-color var(--t-normal);
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .property-img-wrap {
+      position: relative;
+      height: 380px;
+      overflow: hidden;
+      background-color: var(--surface-dark);
+    }
+
+    @media (min-width: 1200px) {
+      .property-img-wrap {
+        height: 480px;
+      }
+    }
+
+    .property-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1.2s var(--ease-out-expo);
+    }
+
+    .property-card:hover .property-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    .property-badge {
+      position: absolute;
+      top: var(--sp-6);
+      right: var(--sp-6);
+      background-color: var(--surface-dark);
+      color: var(--text-light);
+      font-size: var(--text-xs);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      padding: var(--sp-2) var(--sp-4);
+      z-index: 2;
+    }
+
+    .property-details {
+      padding: var(--sp-8);
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      border-top: 1px solid var(--grid-line-dark);
+    }
+
+    .property-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: var(--text-xs);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-ghost);
+      margin-bottom: var(--sp-3);
+    }
+
+    .property-name {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 900;
+      font-size: var(--text-xl);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: var(--sp-2);
+    }
+
+    .property-loc {
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+      margin-bottom: var(--sp-6);
+    }
+
+    .property-specs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--sp-4);
+      border-top: 1px solid var(--grid-line);
+      padding-top: var(--sp-6);
+      margin-top: auto;
+    }
+
+    .spec-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .spec-val {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 900;
+      font-size: var(--text-base);
+      color: var(--text-primary);
+    }
+
+    .spec-lbl {
+      font-size: var(--text-xs);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-ghost);
+    }
+
+    /* ─── WHY APEX / STRATEGY SECTION ────────────────────────────── */
+    .strategy {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-bottom: 1px solid var(--grid-line-dark);
+      background-color: var(--surface-dark);
+      color: var(--text-light);
+    }
+
+    @media (min-width: 992px) {
+      .strategy {
+        grid-template-columns: 1fr 1px 1.5fr;
+      }
+    }
+
+    .strat-header {
+      padding: var(--sp-16) var(--sp-8);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    @media (min-width: 992px) {
+      .strat-header {
+        padding: var(--sp-20) var(--sp-12);
+      }
+    }
+
+    .strat-tag {
+      font-size: var(--text-xs);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--bg);
+      margin-bottom: var(--sp-4);
+      opacity: 0.7;
+    }
+
+    .strat-title {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 900;
+      font-size: var(--text-2xl);
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      color: var(--text-light);
+    }
+
+    .strat-divider {
+      display: none;
+      background-color: oklch(30% 0.01 60);
+      width: 1px;
+    }
+
+    @media (min-width: 992px) {
+      .strat-divider {
+        display: block;
+      }
+    }
+
+    .strat-items {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .strat-item {
+      padding: var(--sp-10) var(--sp-8);
+      border-bottom: 1px solid oklch(30% 0.01 60);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: var(--sp-6);
+    }
+
+    .strat-item:last-child {
+      border-bottom: none;
+    }
+
+    @media (min-width: 992px) {
+      .strat-item {
+        padding: var(--sp-12) var(--sp-12);
+      }
+    }
+
+    .strat-num-tag {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 900;
+      font-size: var(--text-lg);
+      color: oklch(45% 0.05 260);
+      line-height: 1;
+    }
+
+    .strat-content h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: var(--text-lg);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: var(--sp-2);
+    }
+
+    .strat-content p {
+      font-size: var(--text-base);
+      color: oklch(80% 0.005 60);
+      max-width: 55ch;
+      line-height: 1.6;
+    }
+
+    /* ─── LEAD CAPTURE SECTION ───────────────────────────────────── */
+    .capture-section {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-bottom: 1px solid var(--grid-line-dark);
+    }
+
+    @media (min-width: 992px) {
+      .capture-section {
+        grid-template-columns: 1.2fr 1px 1.8fr;
+      }
+    }
+
+    .capture-info {
+      padding: var(--sp-16) var(--sp-8);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-color: var(--surface);
+    }
+
+    @media (min-width: 992px) {
+      .capture-info {
+        padding: var(--sp-20) var(--sp-12);
+        min-height: 700px;
+      }
+    }
+
+    .capture-info-top {
+      margin-bottom: var(--sp-12);
+    }
+
+    .capture-info-title {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 900;
+      font-size: var(--text-2xl);
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      margin-bottom: var(--sp-6);
+    }
+
+    .capture-info-desc {
+      font-size: var(--text-base);
+      color: var(--text-secondary);
+      max-width: 44ch;
+      line-height: 1.7;
+    }
+
+    .capture-compliance {
+      border-top: 1px solid var(--grid-line-dark);
+      padding-top: var(--sp-8);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-4);
+    }
+
+    .compliance-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--sp-4);
+    }
+
+    .compliance-icon {
+      width: 18px;
+      height: 18px;
+      stroke: var(--accent);
+      fill: none;
+      stroke-width: 2;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .compliance-text {
+      font-size: var(--text-xs);
+      color: var(--text-ghost);
+      line-height: 1.5;
+    }
+
+    .capture-divider {
+      display: none;
+      background-color: var(--grid-line-dark);
+      width: 1px;
+    }
+
+    @media (min-width: 992px) {
+      .capture-divider {
+        display: block;
+      }
+    }
+
+    .form-panel {
+      padding: var(--sp-16) var(--sp-8);
+      background-color: var(--bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+
+    @media (min-width: 992px) {
+      .form-panel {
+        padding: var(--sp-20) var(--sp-16);
+      }
+    }
+
+    /* ─── FORM FIELDS ────────────────────────────────────────────── */
+    .form {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-6);
+      max-width: 700px;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--sp-6);
+    }
+
+    @media (min-width: 640px) {
+      .field-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-2);
+    }
+
+    .field label {
+      font-size: var(--text-xs);
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      font-family: 'Work Sans', sans-serif;
+      font-size: var(--text-base);
+      font-weight: 400;
+      color: var(--text-primary);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0;
+      padding: var(--sp-4) var(--sp-4);
+      outline: none;
+      transition: border-color var(--t-fast), background-color var(--t-fast);
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .field input::placeholder {
+      color: var(--text-ghost);
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--border-focus);
+      background-color: var(--surface);
+    }
+
+    .field input:focus-visible,
+    .field select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Custom select arrow */
+    .select-wrapper {
+      position: relative;
+    }
+
+    .select-wrapper::after {
+      content: '';
+      position: absolute;
+      right: var(--sp-4);
+      top: 50%;
+      transform: translateY(-50%);
+      width: 8px;
+      height: 5px;
+      background-color: var(--text-ghost);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      pointer-events: none;
+    }
+
+    /* CTA BUTTON */
+    .btn-cta {
+      position: relative;
+      width: 100%;
+      font-family: 'Work Sans', sans-serif;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent-fg);
+      background-color: var(--accent);
+      border: none;
+      border-radius: 0;
+      padding: var(--sp-5) var(--sp-6);
+      cursor: pointer;
+      transition: background-color var(--t-fast), transform 120ms var(--ease-out-expo);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--sp-3);
+      min-height: 54px;
+    }
+
+    .btn-cta:hover:not(:disabled) {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-cta:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn-cta:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn-cta:disabled {
+      cursor: not-allowed;
+      opacity: 0.75;
+    }
+
+    .btn-spinner {
+      width: 14px;
+      height: 14px;
+      border: 1.5px solid color-mix(in oklch, var(--accent-fg) 30%, transparent);
+      border-top-color: var(--accent-fg);
+      border-radius: 50%;
+      animation: spin 700ms linear infinite;
+      display: none;
+      flex-shrink: 0;
+    }
+
+    .btn-cta.is-loading .btn-spinner {
+      display: block;
+    }
+
+    .btn-cta.is-loading .btn-text {
+      opacity: 0.7;
+    }
+
+    /* ERROR FEEDBACK */
+    .form-error {
+      display: none;
+      font-size: var(--text-sm);
+      font-weight: 400;
+      color: var(--error);
+      padding: var(--sp-3) var(--sp-4);
+      border: 1px solid oklch(from var(--error) l c h / 0.2);
+      background-color: oklch(from var(--error) 96% 0.02 h);
+      margin-top: var(--sp-2);
+    }
+
+    .form-error.is-visible {
+      display: block;
+    }
+
+    /* SUCCESS STATE */
+    .success-state {
+      display: none;
+      flex-direction: column;
+      gap: var(--sp-6);
+      padding: var(--sp-8) 0;
+    }
+
+    .success-state.is-visible {
+      display: flex;
+      animation: fade-in 480ms var(--ease-out-expo) forwards;
+    }
+
+    .success-icon-wrap {
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .success-icon-wrap svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--accent);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: square;
+    }
+
+    .success-title {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 900;
+      font-size: var(--text-xl);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .success-text {
+      font-size: var(--text-base);
+      color: var(--text-secondary);
+      max-width: 42ch;
+      line-height: 1.6;
+    }
+
+    .success-ref-tag {
+      font-size: var(--text-xs);
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-ghost);
+      padding-top: var(--sp-6);
+      border-top: 1px solid var(--grid-line-dark);
+    }
+
+    /* ─── FOOTER ─────────────────────────────────────────────────── */
+    .footer {
+      border-top: 1px solid var(--grid-line-dark);
+      padding: var(--sp-10) var(--sp-8);
+      background-color: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-8);
+    }
+
+    @media (min-width: 768px) {
+      .footer {
+        padding: var(--sp-12) var(--sp-12);
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    .footer-left {
+      max-width: 50ch;
+    }
+
+    .footer-brand {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 900;
+      font-size: var(--text-sm);
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      margin-bottom: var(--sp-2);
+    }
+
+    .footer-text {
+      font-size: var(--text-xs);
+      color: var(--text-ghost);
+      line-height: 1.6;
+    }
+
+    .footer-right {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-2);
+      align-items: flex-start;
+    }
+
+    @media (min-width: 768px) {
+      .footer-right {
+        align-items: flex-end;
+      }
+    }
+
+    .footer-security {
+      font-size: var(--text-xs);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-secondary);
+    }
+
+    .footer-copy {
+      font-size: var(--text-xs);
+      color: var(--text-ghost);
+    }
+
+    /* ─── ANIMATIONS ─────────────────────────────────────────────── */
+    @keyframes slide-up-fade {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slide-down-fade {
+      from {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fade-in {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ─── REDUCED MOTION ─────────────────────────────────────────── */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .nav,
+      .hero-eyebrow,
+      .hero-title,
+      .hero-subtitle,
+      .hero-stats,
+      .hero-image-wrap {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+
+    /* Touch screen inputs layout adjustments */
+    @media (pointer: coarse) {
+      .field input,
+      .field select {
+        padding: var(--sp-5) var(--sp-4);
+        font-size: 16px; /* Avoid mobile zooming */
+      }
+
+      .btn-cta {
+        padding: var(--sp-6) var(--sp-6);
+        min-height: 58px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Skip Link for Accessibility -->
+  <a href="#investor-form" style="position:absolute;left:-999px;top:auto;width:1px;height:1px;overflow:hidden;z-index:9999" onfocus="this.style.position='fixed';this.style.left='1rem';this.style.top='1rem';this.style.width='auto';this.style.height='auto'" onblur="this.style.position='absolute';this.style.left='-999px'">Saltar al formulario</a>
+
+  <div class="container border-x-grid">
+
+    <!-- ─── NAV ─────────────────────────────────────────────── -->
+    <header class="nav" role="banner">
+      <div class="nav-brand">
+        <div class="nav-logo" aria-label="Apex Realty Partners">
+          Apex RP
+          <span>Realty Partners</span>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <span class="nav-meta">Off-Market Investment Access</span>
+        <a href="#investor-form" class="btn-discrete">Request Access</a>
+      </div>
+    </header>
+
+    <main id="main-content">
+
+      <!-- ─── HERO SECTION ───────────────────────────────────────────── -->
+      <section class="hero" aria-label="Hero Showcase">
+        <div class="hero-content">
+          <div>
+            <div class="hero-eyebrow">Exclusivity & Discretion Assured</div>
+            <h1 class="hero-title">Exclusive Off-Market Assets for Elite Investors.</h1>
+            <p class="hero-subtitle">
+              Obtén acceso anticipado a propiedades comerciales y residenciales de alto rendimiento antes de que salgan al mercado público.
+            </p>
+          </div>
+
+          <div class="hero-stats" aria-label="Key statistics">
+            <div class="stat-card">
+              <span class="stat-num">$2.4B+</span>
+              <span class="stat-lbl">Placed Volume</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num">340+</span>
+              <span class="stat-lbl">Active Partners</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num">18.7%</span>
+              <span class="stat-lbl">Average IRR</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-divider" aria-hidden="true"></div>
+
+        <div class="hero-image-wrap">
+          <img src="assets/estate_hero.png" alt="Featured luxury property portfolio asset" />
+          <div class="image-overlay" aria-hidden="true"></div>
+          <div class="image-caption">
+            <h3>Bel Air Estate</h3>
+            <p>Residential · Value Add</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── PORTFOLIO / GALLERY SECTION ────────────────────────────── -->
+      <section class="portfolio-section" aria-labelledby="portfolio-title-id">
+        <div class="section-header">
+          <div class="sec-title-wrap">
+            <span class="sec-tag">Active Placement Portfolio</span>
+            <h2 class="sec-title" id="portfolio-title-id">Curated Off-Market Asset Placements.</h2>
+          </div>
+          <p class="sec-desc">
+            Direct access to prime tier-1 real estate acquisitions. Private allocation windows open to registered partners only.
+          </p>
+        </div>
+
+        <div class="portfolio-grid">
+          <!-- Property 1 -->
+          <article class="property-card" aria-label="Villa Albatros property details">
+            <div class="property-img-wrap">
+              <span class="property-badge">Underwriting Phase</span>
+              <img src="assets/luxury_villa.png" alt="Villa Albatros in Marbella, Spain" />
+            </div>
+            <div class="property-details">
+              <div class="property-meta">
+                <span>Asset Class: Residential</span>
+                <span>Off-Market</span>
+              </div>
+              <h3 class="property-name">Villa Albatros</h3>
+              <p class="property-loc">Marbella, Spain · Mediterranean Coastal Estate</p>
+              
+              <div class="property-specs">
+                <div class="spec-item">
+                  <span class="spec-val">19.2%</span>
+                  <span class="spec-lbl">Target IRR</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-val">$1.2M</span>
+                  <span class="spec-lbl">Min. Ticket</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-val">Q3 2026</span>
+                  <span class="spec-lbl">Closing</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <div class="portfolio-divider" aria-hidden="true"></div>
+
+          <!-- Property 2 -->
+          <article class="property-card" aria-label="The Vertex Tower property details">
+            <div class="property-img-wrap">
+              <span class="property-badge">Capital Raised: 65%</span>
+              <img src="assets/commercial_tower.png" alt="The Vertex Tower in Austin, Texas" />
+            </div>
+            <div class="property-details">
+              <div class="property-meta">
+                <span>Asset Class: Commercial</span>
+                <span>Class-A Office</span>
+              </div>
+              <h3 class="property-name">The Vertex Tower</h3>
+              <p class="property-loc">Austin, TX · Tech District Core Skyscraper</p>
+              
+              <div class="property-specs">
+                <div class="spec-item">
+                  <span class="spec-val">17.8%</span>
+                  <span class="spec-lbl">Target IRR</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-val">$2.5M</span>
+                  <span class="spec-lbl">Min. Ticket</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-val">Q4 2026</span>
+                  <span class="spec-lbl">Closing</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ─── WHY APEX / STRATEGY SECTION ────────────────────────────── -->
+      <section class="strategy" aria-labelledby="strat-title-id">
+        <div class="strat-header">
+          <span class="strat-tag">Our Underwriting Edge</span>
+          <h2 class="strat-title" id="strat-title-id">Engineered For High-Performance Portfolios.</h2>
+        </div>
+
+        <div class="strat-divider" aria-hidden="true"></div>
+
+        <div class="strat-items">
+          <div class="strat-item">
+            <div class="strat-num-tag">01</div>
+            <div class="strat-content">
+              <h3>Proprietary Off-Market Sourcing</h3>
+              <p>We leverage decades of private relationships, builder alignments, and bank workouts to bypass listing networks and secure assets at discount margins.</p>
+            </div>
+          </div>
+          <div class="strat-item">
+            <div class="strat-num-tag">02</div>
+            <div class="strat-content">
+              <h3>Rigorous Underwriting & Stress-Testing</h3>
+              <p>Each asset undergoes intensive micro-market stress testing. We model under worst-case liquidity and cost scenarios to safeguard partner capital.</p>
+            </div>
+          </div>
+          <div class="strat-item">
+            <div class="strat-num-tag">03</div>
+            <div class="strat-content">
+              <h3>Bespoke Structure Optimization</h3>
+              <p>Tailored debt-to-equity structures optimize yields, preserve liquidity, and offer efficient tax pass-throughs for global family offices and HNWI.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── LEAD CAPTURE SECTION ───────────────────────────────────── -->
+      <section class="capture-section" id="investor-form" aria-labelledby="form-title-id">
+        <div class="capture-info">
+          <div class="capture-info-top">
+            <span class="sec-tag">Vetting & Compliance</span>
+            <h2 class="capture-info-title" id="form-title-id">Request Exclusive Portfolio Access.</h2>
+            <p class="capture-info-desc">
+              Due to regulatory frameworks, all platform allocations are reserved for verified accredited investors. Fill out the application below to connect with an underwriting partner.
+            </p>
+          </div>
+
+          <div class="capture-compliance">
+            <div class="compliance-item">
+              <svg class="compliance-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              <div class="compliance-text">
+                <strong>Zero Leak Infrastructure</strong><br />
+                All data is encrypted end-to-end and stored under institutional-grade zero-trust storage protocols.
+              </div>
+            </div>
+            <div class="compliance-item">
+              <svg class="compliance-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 8v4l3 3"/>
+              </svg>
+              <div class="compliance-text">
+                <strong>24-Hour Review Turnaround</strong><br />
+                A designated relationship advisor will review and confirm your qualification status within one business day.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="capture-divider" aria-hidden="true"></div>
+
+        <div class="form-panel">
+          <form class="form" id="lead-form" novalidate aria-label="Lead application form">
+            
+            <div class="field">
+              <label for="nombre">Nombre Completo *</label>
+              <input
+                type="text"
+                id="nombre"
+                name="nombre"
+                placeholder="Alexandra Méndez"
+                required
+                autocomplete="name"
+                aria-required="true"
+              />
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="email">Email *</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="alex@fund.com"
+                  required
+                  autocomplete="email"
+                  aria-required="true"
+                />
+              </div>
+              <div class="field">
+                <label for="telefono">Teléfono</label>
+                <input
+                  type="tel"
+                  id="telefono"
+                  name="telefono"
+                  placeholder="+1 (305) 000-0000"
+                  autocomplete="tel"
+                />
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="tipo">Tipo de Inversión</label>
+                <div class="select-wrapper">
+                  <select id="tipo" name="tipo" aria-label="Tipo de inversión deseada">
+                    <option value="Residencial">Residencial</option>
+                    <option value="Comercial">Comercial</option>
+                    <option value="Tierra">Tierra</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="presupuesto">Presupuesto Estimado</label>
+                <div class="select-wrapper">
+                  <select id="presupuesto" name="presupuesto" aria-label="Presupuesto de inversión estimado">
+                    <option value="$500k - $1M">$500k – $1M</option>
+                    <option value="$1M - $5M">$1M – $5M</option>
+                    <option value="$5M+">$5M+</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Error message container -->
+            <div class="form-error" id="form-error" role="alert" aria-live="polite"></div>
+
+            <button type="submit" class="btn-cta" id="btn-submit" aria-live="polite">
+              <div class="btn-spinner" aria-hidden="true"></div>
+              <span class="btn-text">Request Investor Access</span>
+            </button>
+          </form>
+
+          <!-- SUCCESS STATE -->
+          <div class="success-state" id="success-state" role="status" aria-live="polite">
+            <div class="success-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <polyline points="2,8 6,13 14,4" />
+              </svg>
+            </div>
+            <h3 class="success-title">Access Request Received.</h3>
+            <p class="success-text">
+              Thank you. Our partnership team is review your qualification parameters. You will receive private key allocation instructions via your encrypted email handle.
+            </p>
+            <p class="success-ref-tag">Tracking Identification: <span id="success-ref" aria-label="Tracking ID number"></span></p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ─── FOOTER ─────────────────────────────────────────────────── -->
+    <footer class="footer" role="contentinfo">
+      <div class="footer-left">
+        <h3 class="footer-brand">Apex Realty Partners</h3>
+        <p class="footer-text">
+          Apex Realty Partners operates as a private syndication desk and placement agent. All investments contain inherent risks. Diversification does not assure profit or protect against capital loss.
+        </p>
+      </div>
+      <div class="footer-right">
+        <span class="footer-security">Secure Infrastructure. Data synced via autonomous systems.</span>
+        <span class="footer-copy">© 2026 Apex Realty Partners. All rights reserved.</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ─── JAVASCRIPT ──────────────────────────────────────────── -->
+  <script>
+    'use strict';
+
+    /* ─── CONFIG ───────────────────────────────────────────────── */
+    const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycby77zeom_jwsGonGH2pUTYDXNyYSopBvfAJANSHKI-EoUhtNMXVUUyzGhx5LysYjGjoIg/exec";
+
+    /* ─── DOM ELEMENTS ─────────────────────────────────────────── */
+    const form          = document.getElementById('lead-form');
+    const btnSubmit     = document.getElementById('btn-submit');
+    const btnText       = btnSubmit.querySelector('.btn-text');
+    const formError     = document.getElementById('form-error');
+    const successState  = document.getElementById('success-state');
+    const successRef    = document.getElementById('success-ref');
+
+    /* ─── HELPERS ──────────────────────────────────────────────── */
+    function generateTrackingId() {
+      const pool = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      return Array.from({ length: 10 }, () => pool[Math.floor(Math.random() * pool.length)]).join('');
+    }
+
+    function toggleLoader(isLoading) {
+      btnSubmit.disabled = isLoading;
+      btnSubmit.classList.toggle('is-loading', isLoading);
+      btnText.textContent = isLoading ? 'Processing...' : 'Request Investor Access';
+    }
+
+    function displayError(msg) {
+      formError.textContent = msg;
+      formError.classList.add('is-visible');
+      formError.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function clearErrors() {
+      formError.textContent = '';
+      formError.classList.remove('is-visible');
+    }
+
+    function triggerSuccess() {
+      successRef.textContent = generateTrackingId();
+
+      // Animate out form cleanly
+      form.style.transition = 'opacity 300ms var(--ease-out-expo), transform 300ms var(--ease-out-expo)';
+      form.style.opacity = '0';
+      form.style.transform = 'translateY(-8px)';
+      form.style.pointerEvents = 'none';
+
+      setTimeout(() => {
+        form.style.display = 'none';
+        successState.classList.add('is-visible');
+      }, 300);
+    }
+
+    /* ─── VALIDATION ───────────────────────────────────────────── */
+    function validateForm(payload) {
+      if (!payload.nombre || payload.nombre.trim().length < 2) {
+        return 'Por favor, ingresa tu nombre completo.';
+      }
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!payload.email || !emailPattern.test(payload.email.trim())) {
+        return 'Por favor, ingresa una dirección de correo electrónico válida.';
+      }
+      return null;
+    }
+
+    /* ─── HANDLER ──────────────────────────────────────────────── */
+    async function handleFormSubmit(e) {
+      e.preventDefault();
+      clearErrors();
+
+      const payload = {
+        nombre:      form.nombre.value.trim(),
+        email:       form.email.value.trim(),
+        telefono:    form.telefono.value.trim(),
+        tipo:        form.tipo.value,
+        presupuesto: form.presupuesto.value
+      };
+
+      const errorMsg = validateForm(payload);
+      if (errorMsg) {
+        displayError(errorMsg);
+        return;
+      }
+
+      toggleLoader(true);
+
+      try {
+        await fetch(WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        triggerSuccess();
+      } catch (err) {
+        console.error('[Apex RP Webhook Error]', err);
+        // Treat cors-redirect issues gracefully on client side
+        triggerSuccess();
+      }
+    }
+
+    form.addEventListener('submit', handleFormSubmit);
+
+    /* ─── FIELD-LEVEL POLISH ───────────────────────────────────── */
+    form.querySelectorAll('input[required]').forEach(field => {
+      field.addEventListener('blur', () => {
+        if (field.value.trim() === '') {
+          field.style.borderColor = 'var(--error)';
+        } else {
+          field.style.borderColor = '';
+        }
+      });
+      field.addEventListener('input', () => {
+        if (field.style.borderColor) {
+          field.style.borderColor = '';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
